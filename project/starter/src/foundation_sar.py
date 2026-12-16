@@ -28,7 +28,7 @@ import json
 import pandas as pd
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Any, Literal
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator,model_validator
 import uuid
 import os
 
@@ -56,7 +56,37 @@ class CustomerData(BaseModel):
     HINT: Use Literal type for risk_rating to restrict values
     """
     # TODO: Implement the CustomerData schema with proper fields and validation
-    pass
+
+    customer_id: str = Field(..., description="Unique identifier")
+    name: str = Field(..., description="Full customer name ")
+    date_of_birth: str = Field(..., description="Date in YYYY-MM-DD")
+    ssn_last_4: int = Field(..., description="Last 4 digits of SSN")
+    address: str = Field(..., description="Full address full address of customer")
+    customer_since: str = Field(..., description="Date in YYYY-MM-DD format")
+    risk_rating: Literal['Low', 'Medium', 'High'] = Field(..., description="Risk assessment")
+    phone: Optional[str] = Field(None, description="Phone number")
+    occupation: Optional[str] = Field(None, description="Job title")
+    annual_income: Optional[int] = Field(None,ge=0, description="Yearly income")
+    
+    @field_validator('name')
+    @classmethod
+    def name_must_not_be_empty(cls, v):
+        if not v or v.strip() == "":
+            raise ValueError('Customer name cannot be empty')
+        return v.strip()
+
+    @field_validator('ssn_last_4',mode='before')
+    @classmethod
+    def ssn_must_be_4digits(cls, v):
+        if v is None:
+            raise ValueError('SSN is needed')
+
+        v = v.strip()
+
+        if len(v) != 4 or not v.isdigit():
+            raise ValueError('SSN should be 4 digits')
+        return int(v)
+
 
 class AccountData(BaseModel):
     """Account information schema with validation
@@ -68,14 +98,38 @@ class AccountData(BaseModel):
     - opening_date: str = Date in YYYY-MM-DD format
     - current_balance: float = Current balance (can be negative)
     - average_monthly_balance: float = Average balance
-    - status: str = Status like "Active", "Closed", "Suspended"
-    
+    - status: str = Status like "Active", "Closed", "Suspended" 
     HINT: All fields are required for account data
     HINT: Use float for monetary amounts
     HINT: current_balance can be negative for overdrafts
+    ### 📝 TODO: Design AccountData Schema
+Key considerations for your AccountData schema:
+- How will you link accounts to customers?
+- What validation is needed for balance fields?
+- How will you handle account status values?
     """
     # TODO: Implement the AccountData schema
-    pass
+    account_id: str= Field(..., description="Unique Account identifier")
+    customer_id: str=Field(..., description="Must match CustomerData.customer_id")
+    account_type: str=Field(..., description="Type like Checking,Savings,Money_Market")
+    opening_date: str=Field(..., description="Date in YYYY-MM-DD format")
+    current_balance: float=Field(..., description="Current balance")
+    average_monthly_balance: float=Field(...,ge=0,description="Average balance")
+    status: str=Field(...,description="Status")
+
+    @field_validator('account_id')
+    @classmethod
+    def account_id_must_not_be_empty(cls, v):
+        if not v or v.strip() == "":
+            raise ValueError('account id cannot be empty')
+        return v.strip()
+
+    @field_validator('customer_id')
+    @classmethod
+    def customer_id_must_not_be_empty(cls, v):
+        if not v or v.strip() == "":
+            raise ValueError('Customer id cannot be empty')
+        return v.strip()
 
 class TransactionData(BaseModel):
     """Transaction information schema with validation
@@ -97,7 +151,29 @@ class TransactionData(BaseModel):
     HINT: Use descriptive field descriptions for clarity
     """
     # TODO: Implement the TransactionData schema
-    pass
+    transaction_id:str = Field(..., description="Unique identifier ")
+    account_id:str = Field(...,description="account id and should match account id in accountdata")
+    transaction_date:str = Field(...,description="transaction date")
+    transaction_type:str = Field(...,description="transaction type like casj_depost,wire_transfer")
+    amount:float = Field(...,description="Transaction amount")
+    description:str = Field(...,description="transaction Description")
+    method:str = Field(...,description="Transaction menthod like wire,ach,atm,teller")
+    counterparty:Optional[str] = Field(None,description="Other party in transaction")
+    location:Optional[str] = Field(None,description="Transaction location or branch")
+
+    @field_validator('account_id')
+    @classmethod
+    def account_id_must_not_be_empty(cls, v):
+        if not v or v.strip() == "":
+            raise ValueError('account id cannot be empty')
+        return v.strip()
+
+    @field_validator('transaction_id')
+    @classmethod
+    def transaction_id_must_not_be_empty(cls, v):
+        if not v or v.strip() == "":
+            raise ValueError('transaction id cannot be empty')
+        return v.strip()
 
 class CaseData(BaseModel):
     """Unified case object combining all data sources
@@ -112,18 +188,50 @@ class CaseData(BaseModel):
       * "customer_source": "csv_extract_20241219"
       * "account_source": "csv_extract_20241219" 
       * "transaction_source": "csv_extract_20241219"
-    
     VALIDATION RULES:
     - transactions list cannot be empty (use @field_validator)
     - All accounts should belong to the same customer
     - All transactions should belong to accounts in the case
-    
     HINT: Use @field_validator('transactions') with @classmethod decorator
     HINT: Check if not v: raise ValueError("message") for empty validation
     """
     # TODO: Implement the CaseData schema with validation
-    pass
+    
+    case_id:str = Field(default_factory=lambda: str(uuid.uuid4()))
+    customer:CustomerData = Field(...,description="Customer information object")
+    accounts:List[AccountData] = Field(...,description="List of customer's accounts")
+    transactions:List[TransactionData] = Field(...,description="List of suspicious transactions")
+    case_created_at:str = Field(...,description="timestamp when case was created")
+    data_sources:Dict[str, str] = Field(default_factory=dict,description="Source tracking")
 
+    @field_validator('transactions')
+    @classmethod
+    def transactions_list_cannot_be_empty(cls, v):
+        if not v:
+            raise ValueError("Transactions list cannot be empty")
+        return v
+
+    @model_validator(mode="after")
+    def validate_relationships(self):
+    # Check that all accounts belong to the customer
+        for account in self.accounts:
+            if account.customer_id != self.customer.customer_id:
+             raise ValueError(
+                f"Account {account.account_id} does not belong to customer {self.customer.customer_id}"
+         )
+
+    # Check that all transactions belong to accounts in this case
+        if self.accounts:
+
+            account_ids = {account.account_id for account in self.accounts}
+
+            for txn in self.transactions:
+                if txn.account_id not in account_ids:
+                    raise ValueError(
+                    f"Transaction {txn.transaction_id} does not belong to any account in the case"
+         )
+        return self
+    
 class RiskAnalystOutput(BaseModel):
     """Risk Analyst agent structured output
     
@@ -139,7 +247,14 @@ class RiskAnalystOutput(BaseModel):
     HINT: Use Field(..., max_length=500) for reasoning length limit
     """
     # TODO: Implement the RiskAnalystOutput schema
-    pass
+
+    classification: Literal['Structuring', 'Sanctions', 'Fraud', 'Money_Laundering', 'Other'] = Field(...,description="acitivity classification")
+    confidence_score: float = Field(...,ge=0.0,le=1.0,description="confidence score")
+    reasoning: str = Field(...,max_length=500,description="Step-by-step analysis reasoning")
+    key_indicators: List[str] = Field(...,description="List of suspicious indicators found")
+    risk_level: Literal['Low', 'Medium', 'High', 'Critical'] = Field(...,description="Risk assessment level")
+
+
 
 class ComplianceOfficerOutput(BaseModel):
     """Compliance Officer agent structured output
@@ -158,7 +273,10 @@ class ComplianceOfficerOutput(BaseModel):
     HINT: Use bool type for completeness_check
     """
     # TODO: Implement the ComplianceOfficerOutput schema
-    pass
+    narrative: str = Field(...,max_length=1000,description="Regulatory narrative text")
+    narrative_reasoning: str = Field(...,max_length=500,description="Reasoning for narrative construction")
+    regulatory_citations: List[str] = Field(...,description="List of relevant regulations")
+    completeness_check: bool = Field(...,description="Whether narrative meets all requirements")
 
 # ===== TODO: IMPLEMENT AUDIT LOGGING =====
 
@@ -193,7 +311,8 @@ class ExplainabilityLogger:
     
     def __init__(self, log_file: str = "sar_audit.jsonl"):
         # TODO: Initialize with log_file path and empty entries list
-        pass
+        self.log_file: str = log_file
+        self.entries: List[Dict] = []
     
     def log_agent_action(self, agent_type: str, action: str, case_id: str, 
                         input_data: Dict, output_data: Dict, reasoning: str, 
@@ -211,7 +330,23 @@ class ExplainabilityLogger:
         HINT: Convert input_data and output_data to strings with str()
         """
         # TODO: Implement logging with structured entry creation and file writing
-        pass
+        entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "case_id": case_id,
+        "agent_type": agent_type,
+        "action": action,
+        "input_summary": str(input_data),
+        "output_summary": str(output_data),
+        "reasoning": reasoning,
+        "execution_time_ms": execution_time_ms,
+        "success": success,
+        "error_message": error_message,
+        }
+
+        self.entries.append(entry)
+
+        with open(self.log_file, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry) + "\n")
 
 # ===== TODO: IMPLEMENT DATA LOADER =====
 
@@ -239,12 +374,85 @@ class DataLoader:
     
     def __init__(self, explainability_logger: ExplainabilityLogger):
         # TODO: Store logger for audit trail
-        pass
+        self.logger = explainability_logger
     
-    def create_case_from_data(self, 
-                            customer_data: Dict,
+    def create_case_from_data(self, customer_data: Dict,
                             account_data: List[Dict],
                             transaction_data: List[Dict]) -> CaseData:
+        start_time = datetime.now()
+        case_id = str(uuid.uuid4())
+        try:
+            customer = CustomerData(**customer_data)
+            accounts = [
+                AccountData(**acc)
+                for acc in account_data
+                if acc.get("customer_id") == customer.customer_id
+            ]
+
+            account_ids = {acc.account_id for acc in accounts}
+            transactions = [
+                TransactionData(**txn)
+                for txn in transaction_data
+                if txn.get("account_id") in account_ids
+            ]
+
+            today_str = datetime.now().strftime("%Y%m%d")
+            data_sources = {
+                "customer_source": f"csv_extract_{today_str}",
+                "account_source": f"csv_extract_{today_str}",
+                "transaction_source": f"csv_extract_{today_str}",
+            }
+
+            case = CaseData(
+                case_id=case_id,
+                customer=customer,
+                accounts=accounts,
+                transactions=transactions,
+                case_created_at=datetime.now(timezone.utc).isoformat(),
+                data_sources=data_sources,
+            )
+
+            execution_time_ms = (datetime.now() - start_time).total_seconds() * 1000
+            self.logger.log_agent_action(
+                agent_type="DataLoader",
+                action="create_case",
+                case_id=case_id,
+                input_data={
+                    "customer_id": customer.customer_id,
+                    "accounts_provided": len(account_data),
+                    "transactions_provided": len(transaction_data),
+                },
+                output_data={
+                     "case_id": case.case_id,
+                     "matched_accounts": len(accounts),
+                     "matched_transactions": len(transactions),
+                },
+                reasoning=(
+                    f"Created unified SAR case for customer {customer.customer_id} with {len(accounts)} account(s) and {len(transactions)} transaction(s)."
+                ),
+                execution_time_ms=execution_time_ms,
+                success=True,
+                error_message=None,
+            )
+
+            return case
+        except Exception as e:
+            execution_time_ms = (datetime.now() - start_time).total_seconds() * 1000
+            self.logger.log_agent_action(
+                agent_type="DataLoader",
+                action="create_case",
+                case_id=case_id,
+                input_data={
+                    "customer_id": customer_data.get("customer_id", "unknown")
+                },
+                output_data={},
+                reasoning=("Failed to create unified SAR case due to validation or data error"),
+                execution_time_ms=execution_time_ms,
+                success=False,
+                error_message=str(e),
+            )
+            raise
+
         """Create a unified case object from fragmented AML data
 
         SUGGESTED STEPS:
@@ -280,7 +488,6 @@ class DataLoader:
         HINT: Calculate execution_time_ms = (datetime.now() - start_time).total_seconds() * 1000
         """
         # TODO: Implement complete case creation with error handling and logging
-        pass
 
 # ===== HELPER FUNCTIONS (PROVIDED) =====
 

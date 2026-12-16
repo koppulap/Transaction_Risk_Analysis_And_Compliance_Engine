@@ -1,0 +1,46 @@
+{
+  "sar_id": "SAR_b89ee4f7-4c11-4fe9-929b-d10c0dc12478",
+  "sar_metadata": {
+    "sar_id": "SAR_b89ee4f7-4c11-4fe9-929b-d10c0dc12478",
+    "filing_date": "2026-12-16T10:34:53.683175",
+    "filing_type": "Suspicious Activity Report",
+    "ai_generated": true,
+    "review_status": "human_approved"
+  },
+  "subject_information": {
+    "customer_name": "Jacqueline Rodriguez",
+    "customer_id": "CUST_0111",
+    "address": "49331 Lewis Views Apt. 516, Lake Maryshire, DE 59549",
+    "customer_since": "2022-02-27",
+    "risk_rating": "High"
+  },
+  "suspicious_activity": {
+    "classification": "Structuring",
+    "risk_level": "High",
+    "confidence_score": 0.85,
+    "narrative": "Jacqueline Rodriguez (DOB: 2001-02-01, SSN: ***-****9067) engaged in suspicious activity from 2025-02-05 to 2025-08-01, totaling $386,834.91 across 121 transactions. Notably, multiple deposits were made just under the $10,000 threshold, including a $76,517.25 wire transfer on 2025-07-29 and several wire transfers totaling $14,019.62, $8,906.70, and $13,901.49 on 2025-07-31. This pattern suggests an attempt to evade BSA reporting requirements. The high-risk profile of the subject, a conservation officer with an annual income of $306,379, further substantiates the suspicion of structuring.",
+    "key_indicators": [
+      "Multiple deposits under $10,000",
+      "High-risk customer profile"
+    ],
+    "ai_reasoning": "Data Review shows a high volume of transactions with multiple deposits just under the $10,000 threshold. Pattern Recognition indicates several transactions clustered around this limit, suggesting an attempt to evade reporting requirements. Regulatory Mapping aligns with BSA guidelines regarding structuring. Risk Quantification suggests a high severity due to the volume and nature of transactions. Final Classification is Structuring due to the clear intent to avoid reporting thresholds."
+  },
+  "regulatory_compliance": {
+    "citations": [
+      "31 CFR 1020.320 (BSA)",
+      "12 CFR 21.11 (SAR Filing)",
+      "FinCEN SAR Instructions"
+    ],
+    "narrative_word_count": 78,
+    "compliance_status": "approved"
+  },
+  "audit_trail": {
+    "case_id": "dc364b1d-073f-4cf2-abc4-0fd74fe21018",
+    "processing_date": "2026-12-16T10:34:53.683175",
+    "ai_agents_used": [
+      "RiskAnalyst",
+      "ComplianceOfficer"
+    ],
+    "human_reviewer": "compliance_officer"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "sar_id": "SAR_07f85528-34e2-434c-8356-2be3033f0d74",
+  "sar_metadata": {
+    "sar_id": "SAR_07f85528-34e2-434c-8356-2be3033f0d74",
+    "filing_date": "2026-12-16T10:34:05.339800",
+    "filing_type": "Suspicious Activity Report",
+    "ai_generated": true,
+    "review_status": "human_approved"
+  },
+  "subject_information": {
+    "customer_name": "Jacqueline Rodriguez",
+    "customer_id": "CUST_0111",
+    "address": "49331 Lewis Views Apt. 516, Lake Maryshire, DE 59549",
+    "customer_since": "2022-02-27",
+    "risk_rating": "High"
+  },
+  "suspicious_activity": {
+    "classification": "Structuring",
+    "risk_level": "High",
+    "confidence_score": 0.8,
+    "narrative": "Jacqueline Rodriguez (DOB: 2001-02-01) conducted 121 transactions totaling $386,834.91 from 2025-02-05 to 2025-08-01 across accounts CUST_0111_ACC_1, CUST_0111_ACC_2, and CUST_0111_ACC_3. Notably, multiple wire transfers and check deposits were executed just below the $10,000 threshold, indicating potential structuring to evade reporting requirements. High-risk indicators include a significant volume of transactions with no debits and a high-risk customer profile. This pattern raises concerns of possible money laundering activities, warranting further investigation.",
+    "key_indicators": [
+      "Multiple transactions under $10,000",
+      "High-risk customer profile"
+    ],
+    "ai_reasoning": "The analysis revealed a pattern of multiple transactions just under the $10,000 CTR reporting threshold, specifically with wire transfers and check deposits consistently below this limit. The customer has a high-risk rating and a significant volume of transactions with no debits, indicating potential structuring to avoid detection. Regulatory mapping aligns with BSA and USA PATRIOT Act concerns regarding structuring. The confidence score reflects the clear pattern of behavior observed."
+  },
+  "regulatory_compliance": {
+    "citations": [
+      "31 CFR 1020.320 (BSA)",
+      "12 CFR 21.11 (SAR Filing)",
+      "FinCEN SAR Instructions"
+    ],
+    "narrative_word_count": 68,
+    "compliance_status": "approved"
+  },
+  "audit_trail": {
+    "case_id": "cdda51fe-acee-491f-b921-25be1d0f7586",
+    "processing_date": "2026-12-16T10:34:05.339800",
+    "ai_agents_used": [
+      "RiskAnalyst",
+      "ComplianceOfficer"
+    ],
+    "human_reviewer": "compliance_officer"
+  }
+}

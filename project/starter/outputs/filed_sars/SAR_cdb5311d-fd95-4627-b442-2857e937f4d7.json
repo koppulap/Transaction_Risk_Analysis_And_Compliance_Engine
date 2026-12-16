@@ -1,0 +1,46 @@
+{
+  "sar_id": "SAR_cdb5311d-fd95-4627-b442-2857e937f4d7",
+  "sar_metadata": {
+    "sar_id": "SAR_cdb5311d-fd95-4627-b442-2857e937f4d7",
+    "filing_date": "2026-12-16T10:35:25.231771",
+    "filing_type": "Suspicious Activity Report",
+    "ai_generated": true,
+    "review_status": "human_approved"
+  },
+  "subject_information": {
+    "customer_name": "Cindy Clayton",
+    "customer_id": "CUST_0057",
+    "address": "08330 Robert Stravenue, Garciaberg, AL 72636",
+    "customer_since": "2020-05-26",
+    "risk_rating": "High"
+  },
+  "suspicious_activity": {
+    "classification": "Structuring",
+    "risk_level": "High",
+    "confidence_score": 0.8,
+    "narrative": "Cindy Clayton (DOB: 1961-08-31) engaged in suspicious activity from 2025-02-05 to 2025-08-02, totaling $286,342.62 across 101 transactions. Notably, she made multiple cash deposits just under $10,000, including $5,500.55 on 2025-07-31 and $6,933.66 on 2025-08-02, indicating potential structuring. The activity involved high-frequency cash deposits with no corresponding withdrawals, raising concerns of money laundering. This pattern aligns with BSA/AML red flags for structuring, warranting further investigation.",
+    "key_indicators": [
+      "Multiple deposits under $10,000",
+      "High frequency of cash deposits"
+    ],
+    "ai_reasoning": "Step 1: Data Review shows high volume of deposits with no withdrawals. Step 2: Pattern Recognition reveals multiple transactions just under the $10,000 CTR threshold, indicating potential structuring. Step 3: Regulatory Mapping aligns with BSA requirements for reporting. Step 4: Risk Quantification assesses severity as high due to the frequency and amounts involved. Step 5: Classification confirmed as Structuring based on identified patterns."
+  },
+  "regulatory_compliance": {
+    "citations": [
+      "31 CFR 1020.320 (BSA)",
+      "12 CFR 21.11 (SAR Filing)",
+      "FinCEN SAR Instructions"
+    ],
+    "narrative_word_count": 64,
+    "compliance_status": "approved"
+  },
+  "audit_trail": {
+    "case_id": "ccdb978d-b42f-4430-b4a5-d739f4c9aa4a",
+    "processing_date": "2026-12-16T10:35:25.231771",
+    "ai_agents_used": [
+      "RiskAnalyst",
+      "ComplianceOfficer"
+    ],
+    "human_reviewer": "compliance_officer"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "sar_id": "SAR_726f6b80-a3ab-4795-b3e6-168b4be119c8",
+  "sar_metadata": {
+    "sar_id": "SAR_726f6b80-a3ab-4795-b3e6-168b4be119c8",
+    "filing_date": "2026-12-15T19:58:58.312248",
+    "filing_type": "Suspicious Activity Report",
+    "ai_generated": true,
+    "review_status": "human_approved"
+  },
+  "subject_information": {
+    "customer_name": "Jacqueline Rodriguez",
+    "customer_id": "CUST_0111",
+    "address": "49331 Lewis Views Apt. 516, Lake Maryshire, DE 59549",
+    "customer_since": "2022-02-27",
+    "risk_rating": "High"
+  },
+  "suspicious_activity": {
+    "classification": "Structuring",
+    "risk_level": "High",
+    "confidence_score": 0.8,
+    "narrative": "Between February 5, 2025, and August 1, 2025, Jacqueline Rodriguez (DOB: 2001-02-01) conducted 121 transactions totaling $386,834.91 across accounts CUST_0111_ACC_1, CUST_0111_ACC_2, and CUST_0111_ACC_3. Notably, multiple transactions were structured to remain below the $10,000 reporting threshold, including several wire transfers and check deposits. The pattern of activity suggests an intent to evade reporting requirements, consistent with structuring behavior. This high-risk activity raises concerns under BSA/AML regulations.",
+    "key_indicators": [
+      "Multiple transactions under $10,000",
+      "High-risk customer profile"
+    ],
+    "ai_reasoning": "Data review shows a high volume of transactions with multiple deposits just under $10,000. Pattern recognition indicates a series of transactions that seem to be structured to avoid reporting thresholds. Regulatory mapping aligns with BSA and USA PATRIOT Act concerns regarding structuring. Risk quantification suggests a high severity due to the volume and frequency of transactions. Classification is based on the clear intent to avoid reporting thresholds."
+  },
+  "regulatory_compliance": {
+    "citations": [
+      "31 CFR 1020.320 (BSA)",
+      "12 CFR 21.11 (SAR Filing)",
+      "FinCEN SAR Instructions"
+    ],
+    "narrative_word_count": 65,
+    "compliance_status": "approved"
+  },
+  "audit_trail": {
+    "case_id": "391889dc-34f4-4658-887d-50e37df879c7",
+    "processing_date": "2026-12-15T19:58:58.312248",
+    "ai_agents_used": [
+      "RiskAnalyst",
+      "ComplianceOfficer"
+    ],
+    "human_reviewer": "compliance_officer"
+  }
+}

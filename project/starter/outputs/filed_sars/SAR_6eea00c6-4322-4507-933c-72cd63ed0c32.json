@@ -1,0 +1,46 @@
+{
+  "sar_id": "SAR_6eea00c6-4322-4507-933c-72cd63ed0c32",
+  "sar_metadata": {
+    "sar_id": "SAR_6eea00c6-4322-4507-933c-72cd63ed0c32",
+    "filing_date": "2026-12-15T20:08:58.883162",
+    "filing_type": "Suspicious Activity Report",
+    "ai_generated": true,
+    "review_status": "human_approved"
+  },
+  "subject_information": {
+    "customer_name": "Cindy Clayton",
+    "customer_id": "CUST_0057",
+    "address": "08330 Robert Stravenue, Garciaberg, AL 72636",
+    "customer_since": "2020-05-26",
+    "risk_rating": "High"
+  },
+  "suspicious_activity": {
+    "classification": "Structuring",
+    "risk_level": "High",
+    "confidence_score": 0.9,
+    "narrative": "Cindy Clayton (DOB: 1961-08-31) engaged in suspicious activity from 2025-02-05 to 2025-08-02, involving 101 transactions totaling $286,342.62 across accounts CUST_0057_ACC_1, CUST_0057_ACC_2, and CUST_0057_ACC_3. Notably, multiple cash deposits and withdrawals were structured to remain under $10,000, including cash deposits of $5,500.55 on 2025-07-31 and $6,933.66 on 2025-08-02. The pattern suggests an attempt to evade reporting thresholds, indicating potential money laundering activities. This activity raises significant concerns under BSA regulations.",
+    "key_indicators": [
+      "Multiple transactions under $10,000",
+      "High frequency of cash deposits and withdrawals"
+    ],
+    "ai_reasoning": "Data review indicates high transaction volume with no debits. Pattern recognition shows multiple cash deposits and withdrawals just under $10,000, suggesting an attempt to evade reporting thresholds. Regulatory mapping aligns with BSA and USA PATRIOT Act concerns. Risk quantification indicates a high severity due to the structured nature of transactions. Final classification is Structuring due to the clear pattern of avoiding reporting limits."
+  },
+  "regulatory_compliance": {
+    "citations": [
+      "31 CFR 1020.320 (BSA)",
+      "12 CFR 21.11 (SAR Filing)",
+      "FinCEN SAR Instructions"
+    ],
+    "narrative_word_count": 68,
+    "compliance_status": "approved"
+  },
+  "audit_trail": {
+    "case_id": "220e2a5a-9c3c-475d-a247-badcfd86702f",
+    "processing_date": "2026-12-15T20:08:58.883162",
+    "ai_agents_used": [
+      "RiskAnalyst",
+      "ComplianceOfficer"
+    ],
+    "human_reviewer": "compliance_officer"
+  }
+}

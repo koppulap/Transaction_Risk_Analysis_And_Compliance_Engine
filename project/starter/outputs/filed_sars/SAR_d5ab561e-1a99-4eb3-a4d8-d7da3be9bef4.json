@@ -1,0 +1,46 @@
+{
+  "sar_id": "SAR_d5ab561e-1a99-4eb3-a4d8-d7da3be9bef4",
+  "sar_metadata": {
+    "sar_id": "SAR_d5ab561e-1a99-4eb3-a4d8-d7da3be9bef4",
+    "filing_date": "2026-12-16T10:34:33.584003",
+    "filing_type": "Suspicious Activity Report",
+    "ai_generated": true,
+    "review_status": "human_approved"
+  },
+  "subject_information": {
+    "customer_name": "Tracy Lewis",
+    "customer_id": "CUST_0053",
+    "address": "8016 Nicole Stream Suite 650, Williamsside, ID 48017",
+    "customer_since": "2024-05-11",
+    "risk_rating": "Medium"
+  },
+  "suspicious_activity": {
+    "classification": "Structuring",
+    "risk_level": "High",
+    "confidence_score": 0.9,
+    "narrative": "On 2025-07-25 to 2025-07-31, Tracy Lewis (DOB: 1966-10-26) conducted multiple cash deposits totaling $49,000 across various branches, each under $10,000. This pattern suggests potential structuring to evade reporting requirements. Over the activity period from 2025-02-06 to 2025-07-31, Lewis executed 94 transactions totaling $274,025.18, including high-value cash deposits and online transfers. The risk analysis classified this activity as high risk for money laundering due to the suspicious nature of the cash deposits and the rapid transaction volume.",
+    "key_indicators": [
+      "Multiple cash deposits under $10,000",
+      "High transaction volume in a short period"
+    ],
+    "ai_reasoning": "The analysis revealed multiple cash deposits just under the $10,000 reporting threshold, indicating potential structuring to evade reporting requirements. The customer has a medium risk rating and a pattern of high-value cash deposits across various locations within a short time frame, which raises suspicion of money laundering activities."
+  },
+  "regulatory_compliance": {
+    "citations": [
+      "31 CFR 1020.320 (BSA)",
+      "12 CFR 21.11 (SAR Filing)",
+      "FinCEN SAR Instructions"
+    ],
+    "narrative_word_count": 76,
+    "compliance_status": "approved"
+  },
+  "audit_trail": {
+    "case_id": "216a1d26-a817-473e-9ce9-16c40f20c647",
+    "processing_date": "2026-12-16T10:34:33.584003",
+    "ai_agents_used": [
+      "RiskAnalyst",
+      "ComplianceOfficer"
+    ],
+    "human_reviewer": "compliance_officer"
+  }
+}
